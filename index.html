@@ -1,61 +1,85 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#090909">
-<title>MAX PLAY</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090909"><title>MAX PLAY</title>
 <style>
-:root{--gold:#d7ad52;--bg:#080808;--panel:#151515;--muted:#a9a9a9}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#fff;font-family:Arial,Helvetica,sans-serif}
-header{padding:22px 18px 16px;background:linear-gradient(180deg,#17130a,#090909);border-bottom:1px solid #4b3918}
-.brand{font-size:27px;font-weight:900;letter-spacing:2px}.brand span{color:var(--gold)}
-.sub{font-size:11px;color:#aaa;letter-spacing:3px;margin-top:4px}
-main{padding:18px 15px 90px;max-width:900px;margin:auto}
-.hero{padding:20px;border:1px solid #59451f;border-radius:18px;background:radial-gradient(circle at 85% 10%,#70511e 0,#251d10 26%,#111 68%);margin-bottom:20px}
-.hero small{color:var(--gold);letter-spacing:2px;font-weight:bold}.hero h1{font-size:26px;margin:10px 0 6px}.hero p{color:#c7c2b7;font-size:13px;line-height:1.5;margin:0}
-.tools{display:flex;gap:9px;margin:18px 0 14px;flex-wrap:wrap}
-input{flex:1;min-width:180px;background:#171717;border:1px solid #383838;color:white;border-radius:10px;padding:12px;font-size:14px}
-button{background:#171717;color:#eee;border:1px solid #4a4a4a;border-radius:20px;padding:9px 14px;font-size:12px}
-button.active{background:var(--gold);color:#100d07;border-color:var(--gold);font-weight:bold}
-h2{font-size:17px;margin:20px 0 12px}
+:root{--gold:#d9b45d;--bg:#090909;--panel:#171717;--line:#343434;--muted:#aaa}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f6f4ef;font-family:Arial,Helvetica,sans-serif}
+header{height:70px;padding:0 20px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #242424}
+.logo{font-size:25px;letter-spacing:2px;font-weight:900;color:var(--gold)}
+.install{border:1px solid #a98b48;color:#e4c779;border-radius:22px;padding:9px 13px;font-size:10px;font-weight:bold;background:#17140e}
+main{max-width:850px;margin:auto;padding:20px 20px 100px}
+.hero{border:1px solid #4c3d20;border-radius:22px;padding:25px 23px;background:radial-gradient(ellipse at 85% 8%,#71551f 0,transparent 50%),linear-gradient(120deg,#201a0e,#111 75%);margin-bottom:21px}
+.kicker{font-size:10px;letter-spacing:2px;color:#e4c878;font-weight:bold}
+.hero h1{font-size:27px;line-height:1.15;margin:12px 0 8px;max-width:390px}
+.hero p{font-size:14px;color:#c4c0b7;line-height:1.45;max-width:470px}
+.goldbtn{border:0;border-radius:13px;background:linear-gradient(110deg,#e8c66f,#c99e43);color:#171208;padding:13px 17px;font-weight:bold;margin-top:5px}
+.search{width:100%;background:#171717;border:1px solid #353535;border-radius:14px;padding:16px;color:white;font-size:14px;margin-bottom:23px}
+.sectionrow{display:flex;justify-content:space-between;align-items:center;margin:5px 0 14px}
+h2{font-size:16px;margin:0}.count,.demo{font-size:11px;color:#c6a95e}
+.filters{display:flex;gap:9px;overflow-x:auto;padding:3px 0 18px}
+.filters button{white-space:nowrap;border:1px solid #383838;background:#181818;color:#ddd;border-radius:22px;padding:10px 15px;font-size:12px}
+.filters button.active{border-color:#94783c;color:#e5c875;background:#292213}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.card{background:var(--panel);border:1px solid #292929;border-radius:14px;overflow:hidden;min-width:0}
-.poster{height:190px;position:relative;display:flex;align-items:flex-end;padding:14px;overflow:hidden;background:#191919}
-.poster:before,.poster:after{content:"";position:absolute;border-radius:50%;filter:blur(1px)}
-.poster:before{width:190px;height:190px;right:-45px;top:-55px;background:radial-gradient(circle,#e0b95f88,transparent 68%)}
-.poster:after{width:130px;height:130px;left:-35px;top:35px;background:radial-gradient(circle,#ffffff22,transparent 70%)}
-.poster .shape{position:absolute;inset:0;background:linear-gradient(135deg,transparent 35%,#0008 100%)}
-.poster b{position:relative;z-index:1;font-size:19px;line-height:1.05;text-shadow:0 2px 8px #000;max-width:90%}
-.poster em{position:absolute;z-index:1;top:12px;left:13px;font-style:normal;font-size:9px;letter-spacing:2px;color:#f3d78f;border:1px solid #e2bf69aa;padding:5px 7px;border-radius:20px}
-.p1{background:linear-gradient(145deg,#34200e,#a46b22 48%,#100d0a)}.p2{background:linear-gradient(145deg,#101e31,#345c7b 50%,#080b12)}
-.p3{background:linear-gradient(145deg,#351414,#9d3c2f 50%,#130908)}.p4{background:linear-gradient(145deg,#17152d,#68518e 50%,#0c0914)}
-.p5{background:linear-gradient(145deg,#1a3027,#57836a 50%,#0a100d)}.p6{background:linear-gradient(145deg,#332817,#b48b48 50%,#100c07)}
-.info{padding:11px}.info strong{font-size:14px}.info p{font-size:11px;color:var(--muted);margin:6px 0 0}
-.note{color:#8f8f8f;font-size:11px;line-height:1.5;margin-top:22px}
-nav{position:fixed;bottom:0;left:0;right:0;background:#101010;border-top:1px solid #332817;display:flex;justify-content:space-around;padding:13px 5px;color:#c9ad70;font-size:11px}
-@media(min-width:620px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.poster{height:230px}.hero h1{font-size:32px}}
-</style>
-</head>
+.card{background:#171717;border:1px solid #303030;border-radius:17px;overflow:hidden;min-width:0}
+.poster{height:174px;position:relative;overflow:hidden;isolation:isolate;background:#151515}
+.poster:after{content:"";position:absolute;inset:0;z-index:3;background:linear-gradient(0deg,#050505 0%,transparent 66%),linear-gradient(110deg,#ffffff12,transparent 40%)}
+.poster .label{position:absolute;z-index:4;left:13px;bottom:12px;font-size:10px;letter-spacing:1.3px;font-weight:bold;text-shadow:0 2px 5px #000}
+.art{position:absolute;inset:0;overflow:hidden}
+.art:before,.art:after{content:"";position:absolute;display:block}
+.a1{background:linear-gradient(150deg,#17120b,#93601e 55%,#17100a)}
+.a1:before{width:125px;height:125px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffe7a6,#bc782d 55%,#48280d);right:20px;top:15px;box-shadow:0 0 38px #e5ae4d66}
+.a1:after{width:160%;height:90px;left:-20%;bottom:0;background:linear-gradient(165deg,transparent 15%,#17120d 16% 40%,#392617 41% 55%,#090909 56%);clip-path:polygon(0 65%,18% 30%,36% 58%,54% 12%,75% 52%,100% 20%,100% 100%,0 100%)}
+.a2{background:linear-gradient(150deg,#091724,#1d4964 55%,#080d17)}
+.a2:before{width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,#9bc8d7,#36718c 35%,transparent 68%);right:-12px;top:-35px}
+.a2:after{width:100%;height:80px;bottom:0;background:repeating-linear-gradient(100deg,transparent 0 23px,#06101b 24px 30px),linear-gradient(0deg,#050a11,#18374b);clip-path:polygon(0 45%,20% 30%,42% 55%,60% 22%,82% 48%,100% 30%,100% 100%,0 100%)}
+.a3{background:linear-gradient(145deg,#1a0909,#8b2f26 52%,#160908)}
+.a3:before{width:130px;height:130px;border-radius:50%;right:35px;top:8px;background:radial-gradient(circle,#ffc36a,#d64c24 42%,#57150f 70%);box-shadow:0 0 35px #ff5a2b66}
+.a3:after{width:190px;height:90px;left:0;bottom:-5px;background:#170909;clip-path:polygon(0 75%,18% 40%,31% 63%,52% 5%,72% 56%,88% 20%,100% 55%,100% 100%,0 100%)}
+.a4{background:linear-gradient(145deg,#100e24,#51417e 60%,#100b1c)}
+.a4:before{width:145px;height:145px;border-radius:50%;right:22px;top:8px;background:radial-gradient(circle,#f5d7ff,#a17bd2 40%,#41305f 70%);box-shadow:0 0 30px #cba4ff66}
+.a4:after{width:100%;height:90px;bottom:0;background:repeating-linear-gradient(90deg,transparent 0 25px,#161025 26px 31px),linear-gradient(0deg,#0b0913,#30204a);clip-path:polygon(0 50%,15% 25%,30% 55%,47% 18%,64% 45%,80% 12%,100% 42%,100% 100%,0 100%)}
+.a5{background:linear-gradient(145deg,#071d1b,#286b58 55%,#07100e)}
+.a5:before{width:180px;height:180px;border-radius:50%;right:-10px;top:-35px;background:radial-gradient(circle,#c2d58a,#53845c 43%,transparent 70%)}
+.a5:after{width:100%;height:100px;bottom:0;background:repeating-linear-gradient(78deg,transparent 0 18px,#071b16 19px 25px),linear-gradient(0deg,#06100d,#183e30);clip-path:polygon(0 55%,18% 5%,36% 60%,53% 12%,75% 56%,90% 8%,100% 45%,100% 100%,0 100%)}
+.a6{background:linear-gradient(145deg,#1b1710,#91713c 55%,#0e0c08)}
+.a6:before{width:140px;height:140px;border-radius:50%;right:25px;top:5px;background:radial-gradient(circle,#ffe7a1,#bb9147 45%,#49351c 72%);box-shadow:0 0 35px #e3b85c55}
+.a6:after{width:100%;height:90px;bottom:0;background:linear-gradient(0deg,#090806,#322719);clip-path:polygon(0 55%,20% 30%,40% 53%,55% 20%,75% 48%,100% 25%,100% 100%,0 100%)}
+.details{padding:12px}.details strong{font-size:14px}.meta{font-size:11px;color:#999;margin:6px 0 11px}
+.actions{display:flex;gap:7px}.actions button{flex:1;border:1px solid #514321;background:#211d12;color:#e2c36f;border-radius:12px;padding:10px 4px;font-size:11px}.actions .fav{background:#292929;border-color:#414141;color:#eee}
+.premium{margin-top:24px;padding:20px;border:1px solid #514321;border-radius:18px;background:linear-gradient(120deg,#211b0e,#151515)}
+.premium h2{font-size:22px;color:#e2c36f;margin-bottom:12px}.premium p{font-size:12px;color:#c4c0b7;line-height:1.5}
+.foot{font-size:10px;color:#777;line-height:1.5;margin:22px 2px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#101010ed;border-top:1px solid #292929;display:flex;justify-content:space-around;padding:12px 4px 16px;color:#999;font-size:11px}
+nav span:first-child{color:#e3c46d}
+@media(min-width:650px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.poster{height:210px}}
+</style></head>
 <body>
-<header><div class="brand">MAX <span>PLAY</span></div><div class="sub">SEU UNIVERSO DE ENTRETENIMENTO</div></header>
+<header><div class="logo">MAX PLAY</div><button class="install">INSTALAR APP</button></header>
 <main>
-<section class="hero"><small>DESTAQUE</small><h1>Uma nova experiência começa aqui</h1><p>Explore a coleção de demonstração do MAX PLAY. As capas são artes originais feitas no próprio catálogo.</p></section>
-<div class="tools"><input id="search" placeholder="Buscar título..." aria-label="Buscar título"><button class="active" data-cat="Todos">Todos</button><button data-cat="Filme">Filmes</button><button data-cat="Série">Séries</button><button data-cat="Animação">Animações</button></div>
-<h2>Catálogo</h2><section class="grid" id="catalog">
-<article class="card" data-title="A Última Jornada" data-cat="Filme"><div class="poster p1"><div class="shape"></div><em>MAX ORIGINAL</em><b>A ÚLTIMA<br>JORNADA</b></div><div class="info"><strong>A Última Jornada</strong><p>Filme • Aventura</p></div></article>
-<article class="card" data-title="Horizonte Azul" data-cat="Série"><div class="poster p2"><div class="shape"></div><em>NOVA SÉRIE</em><b>HORIZONTE<br>AZUL</b></div><div class="info"><strong>Horizonte Azul</strong><p>Série • Drama</p></div></article>
-<article class="card" data-title="Código de Fogo" data-cat="Filme"><div class="poster p3"><div class="shape"></div><em>EM DESTAQUE</em><b>CÓDIGO<br>DE FOGO</b></div><div class="info"><strong>Código de Fogo</strong><p>Filme • Ação</p></div></article>
-<article class="card" data-title="Reino das Estrelas" data-cat="Animação"><div class="poster p4"><div class="shape"></div><em>FAMÍLIA</em><b>REINO DAS<br>ESTRELAS</b></div><div class="info"><strong>Reino das Estrelas</strong><p>Animação • Fantasia</p></div></article>
-<article class="card" data-title="Além da Floresta" data-cat="Filme"><div class="poster p5"><div class="shape"></div><em>AVENTURA</em><b>ALÉM DA<br>FLORESTA</b></div><div class="info"><strong>Além da Floresta</strong><p>Filme • Aventura</p></div></article>
-<article class="card" data-title="Ouro da Cidade" data-cat="Série"><div class="poster p6"><div class="shape"></div><em>MAX ORIGINAL</em><b>OURO DA<br>CIDADE</b></div><div class="info"><strong>Ouro da Cidade</strong><p>Série • Mistério</p></div></article>
+<section class="hero"><div class="kicker">SEU ENTRETENIMENTO COMEÇA AQUI</div><h1>Descubra algo novo<br>para assistir.</h1><p>Explore sugestões, salve seus favoritos e encontre conteúdos gratuitos.</p><button class="goldbtn" onclick="document.getElementById('catalogo').scrollIntoView({behavior:'smooth'})">EXPLORAR CATÁLOGO</button></section>
+<input class="search" id="search" placeholder="Buscar filmes, séries e categorias...">
+<div class="sectionrow"><h2>Explore por categoria</h2><span class="count" id="count">6 itens</span></div>
+<div class="filters"><button class="active" data-filter="Todos">Todos</button><button data-filter="Filme">Filmes</button><button data-filter="Série">Séries</button><button data-filter="Documentário">Documentários</button><button data-filter="Favoritos">Favoritos</button></div>
+<div class="sectionrow" id="catalogo"><h2>Em destaque</h2><span class="demo">CATÁLOGO DEMONSTRATIVO</span></div>
+<section class="grid" id="grid">
+<article class="card" data-name="A Última Jornada" data-type="Filme"><div class="poster"><div class="art a1"></div><span class="label">MAX PLAY • FILME</span></div><div class="details"><strong>A Última Jornada</strong><div class="meta">2025 · Aventura · 1h 48min</div><div class="actions"><button onclick="details('A Última Jornada','Filme de aventura fictício do catálogo demonstrativo.')">Detalhes</button><button class="fav" onclick="favorite(this)">♡ Favoritar</button></div></div></article>
+<article class="card" data-name="Mistérios da Cidade" data-type="Série"><div class="poster"><div class="art a2"></div><span class="label">MAX PLAY • SÉRIE</span></div><div class="details"><strong>Mistérios da Cidade</strong><div class="meta">2026 · Suspense · 1 temporada</div><div class="actions"><button onclick="details('Mistérios da Cidade','Série fictícia de suspense do catálogo demonstrativo.')">Detalhes</button><button class="fav" onclick="favorite(this)">♡ Favoritar</button></div></div></article>
+<article class="card" data-name="Planeta Azul" data-type="Documentário"><div class="poster"><div class="art a3"></div><span class="label">MAX PLAY • DOCUMENTÁRIO</span></div><div class="details"><strong>Planeta Azul</strong><div class="meta">2024 · Natureza · 52min</div><div class="actions"><button onclick="details('Planeta Azul','Documentário fictício de natureza do catálogo demonstrativo.')">Detalhes</button><button class="fav" onclick="favorite(this)">♡ Favoritar</button></div></div></article>
+<article class="card" data-name="Além das Estrelas" data-type="Filme"><div class="poster"><div class="art a4"></div><span class="label">MAX PLAY • FILME</span></div><div class="details"><strong>Além das Estrelas</strong><div class="meta">2025 · Ficção científica · 2h</div><div class="actions"><button onclick="details('Além das Estrelas','Filme fictício de ficção científica do catálogo demonstrativo.')">Detalhes</button><button class="fav" onclick="favorite(this)">♡ Favoritar</button></div></div></article>
+<article class="card" data-name="Segredos da Floresta" data-type="Série"><div class="poster"><div class="art a5"></div><span class="label">MAX PLAY • SÉRIE</span></div><div class="details"><strong>Segredos da Floresta</strong><div class="meta">2025 · Aventura · 1 temporada</div><div class="actions"><button onclick="details('Segredos da Floresta','Série fictícia de aventura do catálogo demonstrativo.')">Detalhes</button><button class="fav" onclick="favorite(this)">♡ Favoritar</button></div></div></article>
+<article class="card" data-name="Ouro em Movimento" data-type="Documentário"><div class="poster"><div class="art a6"></div><span class="label">MAX PLAY • DOCUMENTÁRIO</span></div><div class="details"><strong>Ouro em Movimento</strong><div class="meta">2026 · Cultura · 48min</div><div class="actions"><button onclick="details('Ouro em Movimento','Documentário fictício de cultura do catálogo demonstrativo.')">Detalhes</button><button class="fav" onclick="favorite(this)">♡ Favoritar</button></div></div></article>
 </section>
-<p class="note">Este é um catálogo demonstrativo. Os títulos são fictícios e as capas são ilustrações originais em CSS. Para exibir e reproduzir vídeos, adicione apenas conteúdos próprios, de domínio público ou licenciados.</p>
+<section class="premium"><h2>MAX PREMIUM</h2><p>Uma área reservada para vantagens extras. Nesta versão demonstrativa, nenhum pagamento é cobrado e os recursos premium ainda não estão ativados.</p><button class="goldbtn" onclick="details('MAX PREMIUM','Área demonstrativa. Nenhuma assinatura ou cobrança está ativa.')">Conhecer o Premium</button></section>
+<p class="foot">Os títulos e as capas são exemplos fictícios para demonstrar o aplicativo. O MAX PLAY não hospeda nem fornece filmes, séries ou canais sem autorização. O catálogo real deve usar conteúdos próprios, de domínio público ou licenciados.</p>
 </main>
-<nav><span>⌂ Início</span><span>▦ Catálogo</span><span>♡ Favoritos</span><span>◉ Perfil</span></nav>
+<nav><span>⌂<br>Início</span><span>⌕<br>Buscar</span><span>♡<br>Favoritos</span><span>⊙<br>Perfil</span></nav>
 <script>
-const buttons=[...document.querySelectorAll('button[data-cat]')], cards=[...document.querySelectorAll('.card')], search=document.getElementById('search');let category='Todos';
-function filter(){const q=search.value.toLocaleLowerCase('pt-BR');cards.forEach(c=>{c.style.display=(category==='Todos'||c.dataset.cat===category)&&c.dataset.title.toLocaleLowerCase('pt-BR').includes(q)?'':'none'})}
-buttons.forEach(b=>b.addEventListener('click',()=>{category=b.dataset.cat;buttons.forEach(x=>x.classList.toggle('active',x===b));filter()}));search.addEventListener('input',filter);
-</script>
-</body></html>
+let filter='Todos';const cards=[...document.querySelectorAll('.card')],search=document.getElementById('search');
+function refresh(){let q=search.value.toLocaleLowerCase('pt-BR'),n=0;cards.forEach(c=>{let ok=(filter==='Todos'||(filter==='Favoritos'?c.dataset.fav==='1':c.dataset.type===filter))&&c.dataset.name.toLocaleLowerCase('pt-BR').includes(q);c.style.display=ok?'':'none';if(ok)n++});document.getElementById('count').textContent=n+' itens'}
+document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{filter=b.dataset.filter;document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));refresh()});
+search.addEventListener('input',refresh);
+function favorite(b){let c=b.closest('.card');c.dataset.fav=c.dataset.fav==='1'?'0':'1';b.textContent=c.dataset.fav==='1'?'♥ Favoritado':'♡ Favoritar';b.style.color=c.dataset.fav==='1'?'#e5c875':'';refresh()}
+function details(t,d){alert(t+'\\n\\n'+d+'\\n\\nEste título é demonstrativo e não possui reprodução de vídeo.')}
+</script></body></html>
